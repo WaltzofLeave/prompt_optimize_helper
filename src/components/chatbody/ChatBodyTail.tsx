@@ -1,0 +1,20 @@
+import React from 'react';
+import ChatControl from '../chatblock/ChatControl';
+
+const ChatBodyTail: React.FC = () => {
+    return (
+        <div className="relative md:pt-0 dark:border-white/20 md:border-transparent md:dark:border-transparent w-full ">
+            <div className="md:pt-0 dark:border-white/20 md:border-transparent md:dark:border-transparent w-full">
+                <div className="mx-auto flex flex-1 gap-4 text-base md:gap-5 lg:gap-6 md:max-w-3xl lg:max-w-[40rem] xl:max-w-[48rem]">
+                    <ChatControl />
+                </div>
+            </div>
+            <div className="justify-center">
+                ChatGPT may be weak.Try more models.
+
+            </div>
+        </div>
+    );
+};
+
+export default ChatBodyTail;
