@@ -27,7 +27,7 @@ const ChatControl = () => {
                     <div
                         className="text-token-text-primary overflow-auto default-browser">
                         <textarea
-                            className="w-full h-auto min-h-10 max-h-52 resize-none border-0 bg-transparent px-2 py-2 text-token-text-primary placeholder:text-token-text-secondary"
+                            className="w-full h-auto min-h-10 max-h-52 resize-none border-0 bg-transparent px-2 py-2 text-token-text-primary placeholder:text-token-text-secondary outline-none"
                             placeholder="Message ChatGPT"
                             data-virtualkeyboard="true"
                             value={text}
