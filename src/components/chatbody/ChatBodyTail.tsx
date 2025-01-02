@@ -9,7 +9,7 @@ const ChatBodyTail: React.FC = () => {
                     <ChatControl />
                 </div>
             </div>
-            <div className="justify-center">
+            <div className="justify-center text-xs p-2" style={{ color: '#5D5D5D' }}>
                 ChatGPT may be weak.Try more models.
 
             </div>
