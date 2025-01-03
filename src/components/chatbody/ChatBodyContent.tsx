@@ -15,15 +15,18 @@ interface ChatBodyContentProps {
 const ChatBodyContent: React.FC<ChatBodyContentProps> = ({ messages, output }) => {
     console.log(messages)
     return (
-        <div className="overflow-y-auto flex-1">
+        <div className="overflow-y-auto flex-1 overflow-x-hidden">
             <div className="mx-auto flex flex-1 gap-4 text-left text-base md:gap-5 lg:gap-6 md:max-w-3xl lg:max-w-[40rem] xl:max-w-[48rem]">
                 <div className="flex-1">
                     <div className="mb-2">
                         <UserArticle content={"123123123aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}></UserArticle>
 
                         {messages.map((message, index) => (
-                            <ChatGPTAvatar key={index} content={message.content} />
+                            message.role === 'user'
+                                ? <UserArticle key={index} content={message.content} />
+                                : <ChatGPTAvatar key={index} content={message.content} />
                         ))}
+
                         {/* 显示拼接后的聊天内容 */}
                     </div>
                 </div>

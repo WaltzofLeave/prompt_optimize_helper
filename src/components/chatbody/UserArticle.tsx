@@ -8,12 +8,14 @@ interface UserArticleProps {
 const UserArticle: React.FC<UserArticleProps> = ({ content}) => {
 
     return (
-        <div className="flex mx-auto w-full flex-col gap-1 empty:hidden items-end rtl:items-start">
+        <div className="ml-[40%] bg-[#F3F3F3] rounded-2xl">
+        <div className="flex  w-full flex-col gap-1 empty:hidden items-end rtl:items-start overflow-x-auto">
             <div
-                className="relative max-w-[70%] rounded-3xl bg-token-message-surface px-5 py-2.5 whitespace-normal"
+                className="relative max-w-[100%] rounded-3xl bg-token-message-surface px-5 py-2.5 whitespace-normal"
             >
                 <div className="whitespace-pre-wrap">{content}</div>
             </div>
+        </div>
         </div>
     );
 };
