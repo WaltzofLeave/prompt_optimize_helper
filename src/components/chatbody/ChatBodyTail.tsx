@@ -2,7 +2,7 @@ import React from 'react';
 import ChatControl from '../chatblock/ChatControl';
 
 interface ChatBodyTailProps {
-    onFetchData: () => void;  // 接收父组件传递的触发数据获取的方法
+    onFetchData: (input:string) => void;  // 接收父组件传递的触发数据获取的方法
 }
 const ChatBodyTail: React.FC<ChatBodyTailProps> = ({ onFetchData }) => {
     return (

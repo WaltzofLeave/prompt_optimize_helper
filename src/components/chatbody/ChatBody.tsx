@@ -4,19 +4,26 @@ import ChatBodyContent from './ChatBodyContent';
 import ChatBodyTail from "@/components/chatbody/ChatBodyTail.tsx";
 import {Message} from "./ChatBodyContent";
 
-const fetchStreamedData = async (prev_messages:Message[],setMessages: React.Dispatch<React.SetStateAction<Message[]>>, setOutput: React.Dispatch<React.SetStateAction<string>>) => {
+const fetchStreamedData = async (prev_messages:Message[],setMessages: React.Dispatch<React.SetStateAction<Message[]>>, setOutput: React.Dispatch<React.SetStateAction<string>>,model_choice:string) => {
     setMessages((prevMessages) => [
         ...prevMessages,
         { role: 'assistant',content: '' },
     ]);
+    var sending_messages;
+    if (prev_messages.length <= 7){
+        sending_messages = [...prev_messages];
+    }else{
+        const l = prev_messages.length
+        sending_messages = prev_messages.slice(l-7,l)
+    }
+    console.log("prev")
+    console.log(prev_messages)
+    console.log("sending")
+    console.log(sending_messages)
     const requestPayload = {
-        model: 'doubao-lite-32k',  // 请根据实际情况使用模型名称
+        model: model_choice,  // 请根据实际情况使用模型名称
         messages: [
-            ...prev_messages,
-            {
-                role: 'user',
-                content: '请你写一个复杂的markdown带数学公式，请不要把它放在代码块中！,并写一段代码块,请用$$来表示公式而不是\\\[',
-            },
+            ...sending_messages,
         ],
         stream: true,  // 启用流式输出
         temperature: 0.7,  // 设置温度
@@ -24,6 +31,8 @@ const fetchStreamedData = async (prev_messages:Message[],setMessages: React.Disp
         n: 1
     };
 
+    console.log("Request payload")
+    console.log(requestPayload)
     try {
         const response = await fetch('https://api.v3.cm/v1/chat/completions', {
             method: 'POST',
@@ -85,17 +94,24 @@ const fetchStreamedData = async (prev_messages:Message[],setMessages: React.Disp
 const ChatBody: React.FC = () => {
     const [messages, setMessages] = useState<Message[]>([]);  // 用于存储消息对象
     const [output, setOutput] = useState<string>('');  // 用于拼接流式数据的字符串
+    const [input, setInput] = useState<string>('');  // 用于拼接流式数据的字符串
+    const [modelChoice,setModelChoice]  = useState<string>('')
 
-    const handleFetchData = () => {
-        fetchStreamedData(messages,setMessages, setOutput);  // 调用 fetchStreamedData 更新消息和拼接字符串
+    const prevMessages = [...messages]
+
+    const handleFetchData = (input_gotten:string,model_choice:string) => {
+        console.log(input_gotten)
+        setInput(input_gotten)
+        setMessages((prevMessages) => [...prevMessages,{role:"user",content:input_gotten}])
+        fetchStreamedData([...prevMessages,{role:"user",content:input_gotten}],setMessages, setOutput,model_choice);  // 调用 fetchStreamedData 更新消息和拼接字符串
     };
     return (
         <div className="relative flex h-full max-w-full flex-1 flex-col overflow-hidden">
             <main className="relative h-full w-full flex-1 overflow-y-auto transition-width">
                 <div role="presentation" className="composer-parent flex h-full flex-col focus-visible:outline-0">
-                    <ChatBodyHead />
+                    <ChatBodyHead setModelChoice={setModelChoice} />
                     <ChatBodyContent messages={messages} output={output}/>
-                    <ChatBodyTail onFetchData={handleFetchData}/>
+                    <ChatBodyTail onFetchData={(input_gotten:string)=>handleFetchData(input_gotten,modelChoice)}/>
                 </div>
             </main>
         </div>

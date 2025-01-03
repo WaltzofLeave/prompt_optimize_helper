@@ -19,7 +19,6 @@ const ChatBodyContent: React.FC<ChatBodyContentProps> = ({ messages, output }) =
             <div className="mx-auto flex flex-1 gap-4 text-left text-base md:gap-5 lg:gap-6 md:max-w-3xl lg:max-w-[40rem] xl:max-w-[48rem]">
                 <div className="flex-1">
                     <div className="mb-2">
-                        <UserArticle content={"123123123aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}></UserArticle>
 
                         {messages.map((message, index) => (
                             message.role === 'user'
