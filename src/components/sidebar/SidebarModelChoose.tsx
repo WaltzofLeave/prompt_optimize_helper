@@ -6,7 +6,7 @@ const SidebarModelChoose :React.FC = () => {
         <div className="flex h-6 w-6 items-center justify-center text-black">
             <div className="h-6 w-6">
                 <div
-                    className="gizmo-shadow-stroke relative flex h-full items-center justify-center rounded-full bg-white  text-token-text-primary">
+                    className=" gizmo-shadow-stroke relative flex h-full items-center justify-center rounded-full bg-white  text-token-text-primary">
                     <svg width="41" height="41" viewBox="0 0 41 41" fill="none" xmlns="http://www.w3.org/2000/svg"
                          className="h-2/3 w-2/3" role="img">
                         <text x="-9999" y="-9999">ChatGPT</text>
