@@ -19,6 +19,7 @@ const ChatBodyHead: React.FC<ChatBodyHeadProps> = ({setModelChoice}) => {
                                     <span className="pr-1"> </span>
                                 </SelectTrigger>
                                 <SelectContent>
+                                    <SelectItem value="claude-3-5-sonnet-all">claude-3-5-sonnet-all </SelectItem>
                                     <SelectItem value="gpt-4o-mini">ChatGPT-4o-mini </SelectItem>
                                     <SelectItem value="doubao-lite-32k">DouBao-lite-32k </SelectItem>
                                 </SelectContent>

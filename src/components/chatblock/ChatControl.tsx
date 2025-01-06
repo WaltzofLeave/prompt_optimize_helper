@@ -17,6 +17,24 @@ const ChatControl :React.FC<ChatControlProps>= ({ onFetchData }) => {
         setRows(lineCount);
     };
 
+    const handleSubmit = () => {
+        if (!text.trim()) return; // 避免空文本提交
+        try {
+            onFetchData(text);
+            setText('');
+            setRows(1);
+        } catch(error) {
+            console.log(error);
+        }
+    };
+
+    // 新增: 处理回车事件
+    const handleKeyDown = (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
+        if (event.key === 'Enter' && !event.shiftKey) { // 允许Shift+Enter换行
+            event.preventDefault();
+            handleSubmit();
+        }
+    };
     // 切换按钮状态
 
     return (
@@ -32,6 +50,7 @@ const ChatControl :React.FC<ChatControlProps>= ({ onFetchData }) => {
                             data-virtualkeyboard="true"
                             value={text}
                             onChange={handleInputChange}
+                            onKeyDown={handleKeyDown}
                             rows={rows}>
                         </textarea>
 
