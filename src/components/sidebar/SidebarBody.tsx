@@ -1,4 +1,4 @@
-import React from 'react'
+import React, {useLayoutEffect} from 'react'
 import SidebarChatItem from './SidebarChatItem'
 import SidebarModelChoose from "@/components/sidebar/SidebarModelChoose.tsx";
 

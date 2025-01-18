@@ -1,14 +1,23 @@
-import React from 'react'
+import React, {useEffect, useState} from 'react'
 import { useChatContext } from "@/context/ChatContext.tsx";
+import {getChatList} from "@/api/getChatList";
 
 const SidebarChatItem: React.FC = () => {
+    useEffect(() => {
+        //const fetchChatList = async ()=>{
+        //    const chatList = await getChatList();
+        //}
+        //fetchChatList()
+
+    }, []);
     const { selectedChatId, setSelectedChatId } = useChatContext();
+    //const [chatToday, setChatToday] = useState(selectedChatId);
+    const chatToday = [
+        "如何写一篇高质量的论文？",
+        "什么是区块链技术？"
+        ]
 
     // Define chat arrays
-    const chatToday = [
-        "什么是人工智能？",
-        "如何理解量子计算？",
-    ];
     const chatYesterday = [
         "如何写一篇高质量的论文？",
         "什么是区块链技术？",

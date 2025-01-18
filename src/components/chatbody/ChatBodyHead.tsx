@@ -5,6 +5,7 @@ interface ChatBodyHeadProps {
 }
 
 const ChatBodyHead: React.FC<ChatBodyHeadProps> = ({setModelChoice}) => {
+    const substitution = {"claude-3-5-sonnet-all":["gpt-4o-all"],"claude-3-5-sonnet-latest":["gpt-4o"]}
     const handleSelectChange = (value: string) => {
         setModelChoice(value);  // 调用父组件传递的函数，并传递选中的值
     };
@@ -15,13 +16,14 @@ const ChatBodyHead: React.FC<ChatBodyHeadProps> = ({setModelChoice}) => {
                     <div className="flex border-none focus:ring-0 outline-none">
                             <Select onValueChange={handleSelectChange}>
                                 <SelectTrigger className="w-auto">
-                                    <SelectValue placeholder="ChatGPT-4o"/>
+                                    <SelectValue placeholder="claude-3-5-sonnet-all"/>
                                     <span className="pr-1"> </span>
                                 </SelectTrigger>
                                 <SelectContent>
-                                    <SelectItem value="claude-3-5-sonnet-all">claude-3-5-sonnet-all </SelectItem>
+                                    <SelectItem value="claude-3-5-sonnet-all">Claude-3.5-sonnet-all </SelectItem>
+                                    <SelectItem value="gpt-4o">ChatGPT-4o</SelectItem>
                                     <SelectItem value="gpt-4o-mini">ChatGPT-4o-mini </SelectItem>
-                                    <SelectItem value="doubao-lite-32k">DouBao-lite-32k </SelectItem>
+                                    <SelectItem value="gemini-1.5-pro-latest">Gemini-1.5-pro</SelectItem>
                                 </SelectContent>
                             </Select>
 

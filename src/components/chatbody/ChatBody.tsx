@@ -95,7 +95,7 @@ const ChatBody: React.FC = () => {
     const [messages, setMessages] = useState<Message[]>([]);  // 用于存储消息对象
     const [output, setOutput] = useState<string>('');  // 用于拼接流式数据的字符串
     const [input, setInput] = useState<string>('');  // 用于拼接流式数据的字符串
-    const [modelChoice,setModelChoice]  = useState<string>('')
+    const [modelChoice,setModelChoice]  = useState<string>('claude-3-5-sonnet-all')
 
     const prevMessages = [...messages]
 
