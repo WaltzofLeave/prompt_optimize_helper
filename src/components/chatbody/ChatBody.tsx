@@ -30,6 +30,7 @@ const fetchStreamedData = async (
         const l = prev_messages.length;
         sending_messages = prev_messages.slice(l - 7, l);
     }
+    console.log(sending_messages);
 
     // Create request payload
     const requestPayload = {
@@ -132,6 +133,7 @@ const ChatBody: React.FC = () => {
     );
     const [allOutputs, setAllOutputs] = useState<string[]>(Array(12).fill(''));
     const [input, setInput] = useState<string>('');
+    const [systemInput, setSystemInput] = useState<string>(''); // 新增系统消息状态
     const [modelChoice, setModelChoice] = useState<string>('claude-3-5-sonnet-all');
 
     // Function to handle sending requests to all windows
@@ -142,12 +144,23 @@ const ChatBody: React.FC = () => {
         for (let i = 0; i < 12; i++) {
             const windowInput = input_gotten.replace(/\{\{content\}\}/g, suffixes[i]);
 
+            // Prepare messages array with system message if provided
+            const messagesToAdd: Message[] = [];
+
+            // Add system message if it exists
+            if (systemInput.trim()) {
+                messagesToAdd.push({ role: "system", content: systemInput });
+            }
+
+            // Add user message
+            messagesToAdd.push({ role: "user", content: windowInput });
+
             // Update messages for this window
             setAllMessages((prevAllMessages) => {
                 const newAllMessages = [...prevAllMessages];
                 newAllMessages[i] = [
                     ...newAllMessages[i],
-                    { role: "user", content: windowInput }
+                    ...messagesToAdd
                 ];
                 return newAllMessages;
             });
@@ -155,7 +168,7 @@ const ChatBody: React.FC = () => {
             // Send the request for this window
             fetchStreamedData(
                 i,
-                [...allMessages[i], { role: "user", content: windowInput }],
+                [...allMessages[i], ...messagesToAdd],
                 setAllMessages,
                 setAllOutputs,
                 model_choice
@@ -168,6 +181,21 @@ const ChatBody: React.FC = () => {
             <main className="relative h-full w-full flex-1 overflow-y-auto transition-width">
                 <div role="presentation" className="composer-parent flex h-full flex-col focus-visible:outline-0">
                     <ChatBodyHead setModelChoice={setModelChoice} />
+
+                    {/* 系统消息输入区域 */}
+                    <div className="p-4 border-b bg-gray-50">
+                        <label htmlFor="system-input" className="block text-sm font-medium text-gray-700 mb-2">
+                            系统消息 (System Message):
+                        </label>
+                        <textarea
+                            id="system-input"
+                            value={systemInput}
+                            onChange={(e) => setSystemInput(e.target.value)}
+                            placeholder="输入系统消息，将应用到所有对话窗口..."
+                            className="w-full p-2 border border-gray-300 rounded-md resize-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                            rows={3}
+                        />
+                    </div>
 
                     {/* Create a 3x4 grid of chat windows */}
                     <div className="grid grid-cols-4 grid-rows-3 gap-2 p-2">
