@@ -8,7 +8,6 @@ function App() {
   return (
       <div className="relative flex h-full w-full overflow-hidden transition-colors z-0">
           <ChatProvider>
-          <Sidebar></Sidebar>
           <ChatBody></ChatBody>
           </ChatProvider>
       </div>
